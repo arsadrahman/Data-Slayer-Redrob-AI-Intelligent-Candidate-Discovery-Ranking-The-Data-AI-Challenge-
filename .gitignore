@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+# Large raw data is not committed; point --candidates at your local copy.
+candidates.jsonl
+candidates.jsonl.gz
+# Precomputed embeddings are an OPTIONAL artifact; regenerate with scripts/precompute_embeddings.py
+artifacts/embeddings.npz
+
+# stray local run artifacts (safe to delete; not part of the project)
+run.log
+rank.out
+sample_submission_out.csv
+*.tmp
+.~lock.*#
+submission.csv

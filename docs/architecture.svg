@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1090" font-family="Segoe UI, Calibri, Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="12" markerHeight="12" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrm" markerWidth="12" markerHeight="12" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1440" height="1090" fill="#F8FAFC"/>
+
+  <!-- Title -->
+  <text x="60" y="56" font-size="30" font-weight="700" fill="#0B2027">System Architecture</text>
+  <text x="60" y="86" font-size="17" fill="#64748B">Redrob Intelligent Candidate Ranker &#8212; CPU-only, no-network, single-command pipeline</text>
+
+  <!-- LEFT RAIL: JD rubric -->
+  <rect x="40" y="250" width="330" height="380" rx="14" fill="#0B2027"/>
+  <rect x="40" y="250" width="330" height="8" rx="4" fill="#5EEAD4"/>
+  <text x="64" y="298" font-size="20" font-weight="700" fill="#5EEAD4">Job Description</text>
+  <text x="64" y="326" font-size="15" fill="#FFFFFF">parsed once, offline &#8594;</text>
+  <text x="64" y="352" font-size="20" font-weight="700" fill="#FFFFFF">jd_profile.py</text>
+  <text x="64" y="386" font-size="14.5" fill="#CBD5E1">A weighted, clause-cited</text>
+  <text x="64" y="408" font-size="14.5" fill="#CBD5E1">rubric: ideal profile,</text>
+  <text x="64" y="430" font-size="14.5" fill="#CBD5E1">must-haves, disqualifiers,</text>
+  <text x="64" y="452" font-size="14.5" fill="#CBD5E1">trap definitions.</text>
+  <text x="64" y="500" font-size="13.5" fill="#5EEAD4" font-weight="700">No LLM at runtime.</text>
+  <text x="64" y="524" font-size="13.5" fill="#94A3B8">Drives the keyword term</text>
+  <text x="64" y="544" font-size="13.5" fill="#94A3B8">lists (Stage 1) and the JD</text>
+  <text x="64" y="564" font-size="13.5" fill="#94A3B8">intent text (Stage 2).</text>
+  <!-- rail arrows into spine -->
+  <line x1="370" y1="330" x2="428" y2="330" stroke="#94A3B8" stroke-width="2.5" marker-end="url(#arrm)" stroke-dasharray="5 4"/>
+  <line x1="370" y1="560" x2="428" y2="560" stroke="#94A3B8" stroke-width="2.5" marker-end="url(#arrm)" stroke-dasharray="5 4"/>
+
+  <!-- SPINE cards: center x = 720, width 580 (x 430-1010) -->
+  <!-- 1 INPUT -->
+  <rect x="430" y="120" width="580" height="80" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="430" y="120" width="10" height="80" rx="5" fill="#14B8A6"/>
+  <text x="470" y="152" font-size="19" font-weight="700" fill="#1E293B">INPUT &#183; candidates.jsonl</text>
+  <text x="470" y="180" font-size="15" fill="#64748B">100,000 candidate profiles (streamed)</text>
+  <line x1="720" y1="200" x2="720" y2="248" stroke="#0F766E" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- 2 STAGE 1 Feature extraction -->
+  <rect x="430" y="250" width="580" height="262" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="430" y="250" width="10" height="262" rx="5" fill="#0F766E"/>
+  <text x="470" y="284" font-size="19" font-weight="700" fill="#0F766E">STAGE 1 &#183; Feature Extraction</text>
+  <text x="470" y="307" font-size="13.5" fill="#64748B">per candidate &#183; features.py + honeypot.py</text>
+  <!-- chips 3x3 -->
+  <g font-size="13" fill="#134E4A">
+    <rect x="468" y="322" width="168" height="42" rx="8" fill="#ECFDF5" stroke="#99F6E4"/><text x="478" y="348">Role tier (A / B / Z)</text>
+    <rect x="646" y="322" width="168" height="42" rx="8" fill="#ECFDF5" stroke="#99F6E4"/><text x="656" y="348">Must-have coverage</text>
+    <rect x="824" y="322" width="168" height="42" rx="8" fill="#ECFDF5" stroke="#99F6E4"/><text x="834" y="348">Skill-trust</text>
+    <rect x="468" y="372" width="168" height="42" rx="8" fill="#ECFDF5" stroke="#99F6E4"/><text x="478" y="398">Experience band</text>
+    <rect x="646" y="372" width="168" height="42" rx="8" fill="#ECFDF5" stroke="#99F6E4"/><text x="656" y="398">Product vs services</text>
+    <rect x="824" y="372" width="168" height="42" rx="8" fill="#ECFDF5" stroke="#99F6E4"/><text x="834" y="398">Location / education</text>
+    <rect x="468" y="422" width="168" height="42" rx="8" fill="#ECFDF5" stroke="#99F6E4"/><text x="478" y="448">Behavioral signals</text>
+    <rect x="646" y="422" width="168" height="42" rx="8" fill="#ECFDF5" stroke="#99F6E4"/><text x="656" y="448">Engagement signal</text>
+    <rect x="824" y="422" width="168" height="42" rx="8" fill="#FEF2F2" stroke="#FCA5A5"/><text x="834" y="448" fill="#BE123C">Honeypot flag</text>
+  </g>
+  <text x="470" y="492" font-size="12.5" fill="#94A3B8">Deterministic string + arithmetic features &#183; catches keyword-stuffers &amp; impossible profiles</text>
+  <line x1="720" y1="512" x2="720" y2="558" stroke="#0F766E" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- 3 STAGE 2 Semantic -->
+  <rect x="430" y="560" width="580" height="118" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="430" y="560" width="10" height="118" rx="5" fill="#0F766E"/>
+  <text x="470" y="594" font-size="19" font-weight="700" fill="#0F766E">STAGE 2 &#183; Semantic Match</text>
+  <text x="470" y="620" font-size="14" fill="#1E293B">TF-IDF (HashingVectorizer at 100K scale) cosine vs JD intent</text>
+  <text x="470" y="646" font-size="13.5" fill="#64748B">optional offline dense embeddings (bge-small) &#183; rescues plain-language fits</text>
+  <line x1="720" y1="678" x2="720" y2="724" stroke="#0F766E" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- 4 SCORING -->
+  <rect x="430" y="726" width="580" height="132" rx="12" fill="#0B2027"/>
+  <rect x="430" y="726" width="10" height="132" rx="5" fill="#5EEAD4"/>
+  <text x="470" y="760" font-size="19" font-weight="700" fill="#5EEAD4">SCORING &amp; RANKING &#183; scoring.py</text>
+  <text x="470" y="792" font-size="15" fill="#FFFFFF">score = &#931; w&#7522;&#183;component&#7522; &#215; disqualifier penalties &#215; availability</text>
+  <text x="470" y="820" font-size="13.5" fill="#FCA5A5">honeypots forced to 0</text>
+  <text x="470" y="844" font-size="13.5" fill="#CBD5E1">sort by score &#8595; &#183; spec tie-break (candidate_id &#8593;) &#183; take top-100</text>
+  <line x1="720" y1="858" x2="720" y2="904" stroke="#0F766E" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- 5 OUTPUT -->
+  <rect x="430" y="906" width="580" height="80" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="430" y="906" width="10" height="80" rx="5" fill="#14B8A6"/>
+  <text x="470" y="938" font-size="19" font-weight="700" fill="#1E293B">REASONING &amp; OUTPUT</text>
+  <text x="470" y="966" font-size="14.5" fill="#64748B">fact-grounded rationale per candidate &#8594; submission.csv (top-100)</text>
+
+  <!-- RIGHT note: reasoning -->
+  <rect x="1050" y="726" width="350" height="132" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="1072" y="758" font-size="15" font-weight="700" fill="#0F766E">reasoning.py</text>
+  <text x="1072" y="784" font-size="12.5" fill="#64748B">Built only from facts in</text>
+  <text x="1072" y="804" font-size="12.5" fill="#64748B">the profile &#183; honest about</text>
+  <text x="1072" y="824" font-size="12.5" fill="#64748B">concerns &#183; rank-consistent</text>
+  <text x="1072" y="844" font-size="12.5" fill="#64748B">&#183; no hallucinated skills.</text>
+  <path d="M1010,946 L1040,946 L1040,792 L1048,792" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrm)"/>
+
+  <!-- Footer banner -->
+  <rect x="430" y="1014" width="580" height="46" rx="10" fill="#ECFDF5" stroke="#99F6E4"/>
+  <text x="720" y="1043" font-size="14.5" font-weight="700" fill="#0F766E" text-anchor="middle">CPU-only &#183; no network &#183; no GPU &#183; ~75 s for 100K &#183; fully reproducible</text>
+
+  <!-- entrypoint label -->
+  <text x="1050" y="150" font-size="14" font-weight="700" fill="#0F766E">rank.py</text>
+  <text x="1050" y="172" font-size="12.5" fill="#64748B">single command &#8594;</text>
+  <text x="1050" y="192" font-size="12.5" fill="#64748B">pipeline.py orchestrates</text>
+</svg>

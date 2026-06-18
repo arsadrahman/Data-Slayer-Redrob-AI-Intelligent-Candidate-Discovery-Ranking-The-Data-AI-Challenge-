@@ -1,0 +1,9 @@
+# Core ranking pipeline — pure-CPU, no network required at ranking time.
+numpy>=1.24
+scikit-learn>=1.3
+PyYAML>=6.0
+
+# OPTIONAL: dense-embedding enhancement (used only by scripts/precompute_embeddings.py,
+# run OFFLINE before ranking). rank.py never imports these and never hits the network.
+# sentence-transformers>=2.2
+# torch>=2.0

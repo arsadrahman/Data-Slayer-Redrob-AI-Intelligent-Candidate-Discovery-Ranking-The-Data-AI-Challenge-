@@ -1,0 +1,77 @@
+# Redrob Hackathon — Submission Metadata
+# Mirrors the portal metadata. Fill in the GitHub + sandbox links before upload.
+
+team_name: "redrob-ranker"
+
+primary_contact:
+  name: "Arsad Rahman"
+  email: "arsadrahman28@gmail.com"
+  phone: "+91-XXXXXXXXXX"            # <-- fill before submitting
+
+team_members:
+  - name: "Arsad Rahman"
+    email: "arsadrahman28@gmail.com"
+    role: "ML Engineer / Team Lead"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/YOUR_USERNAME/redrob-ranker"   # <-- fill
+sandbox_link: "https://huggingface.co/spaces/YOUR_USERNAME/redrob-ranker"  # <-- fill
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+# ============================================================================
+# Compute environment  (CPU only, no network during ranking)
+# ============================================================================
+compute:
+  platform: "Local Linux box"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.11"
+  os: "Ubuntu 22.04 LTS"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false        # default TF-IDF path needs no precompute
+  pre_computation_time_minutes: 0        # (only the OPTIONAL embeddings path precomputes)
+
+# ============================================================================
+# AI tools declaration  (transparency only — declared use is not penalized)
+# ============================================================================
+ai_tools_used:
+  - "Claude"
+
+ai_usage_summary: |
+  Used Claude for architecture discussion, code review, and drafting the
+  approach deck. All scoring logic, the JD-to-rubric mapping, the trap/honeypot
+  detectors, and the feature engineering are deliberate engineering decisions
+  driven by close reading of the JD and inspection of the data. No candidate
+  data was sent to any hosted LLM, and rank.py makes no network/LLM calls.
+
+# ============================================================================
+# Approach summary
+# ============================================================================
+methodology_summary: |
+  We treat the job description as the ground-truth labelling function and
+  reverse-engineer it into an auditable, weighted rubric (each rule cites its JD
+  clause). A two-stage funnel scores every candidate: structured features
+  (functional role tier, must-have capability coverage gated by an
+  endorsement/duration/assessment skill-trust signal, experience band,
+  product-vs-services career, location) catch the keyword-stuffer traps, while a
+  TF-IDF semantic channel against the JD intent catches "plain-language" fits who
+  built ranking/search systems without buzzwords. An ~80-honeypot detector
+  (temporal impossibilities, expert-with-zero-months) zeroes impossible profiles.
+  Disqualifiers apply as multiplicative penalties; behavioral availability
+  down-weights inactive/unresponsive candidates only. Final score blends nine
+  components plus a continuous engagement tie-breaker. Pure CPU, no network,
+  ~75 s for 100K candidates. Result: top-100 is 100% genuine AI/ML roles, zero
+  honeypots, smoothly differentiated scores.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
