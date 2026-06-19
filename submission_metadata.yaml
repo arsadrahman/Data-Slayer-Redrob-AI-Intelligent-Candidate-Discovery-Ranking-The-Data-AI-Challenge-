@@ -1,12 +1,12 @@
 # Redrob Hackathon — Submission Metadata
 # Mirrors the portal metadata. Fill in the GitHub + sandbox links before upload.
 
-team_name: "redrob-ranker"
+team_name: "data-slayer"
 
 primary_contact:
   name: "Arsad Rahman"
   email: "arsadrahman28@gmail.com"
-  phone: "+91-XXXXXXXXXX"            # <-- fill before submitting
+  phone: "+91-7845448366"
 
 team_members:
   - name: "Arsad Rahman"
@@ -16,8 +16,8 @@ team_members:
 # ============================================================================
 # Code and reproducibility
 # ============================================================================
-github_repo: "https://github.com/YOUR_USERNAME/redrob-ranker"   # <-- fill
-sandbox_link: "https://huggingface.co/spaces/YOUR_USERNAME/redrob-ranker"  # <-- fill
+github_repo: "https://github.com/arsadrahman/Data-Slayer-Redrob-AI-Intelligent-Candidate-Discovery-Ranking-The-Data-AI-Challenge-"   # <-- fill
+sandbox_link: "https://huggingface.co/spaces/ArsadRahman/redrob-ranker-ai"
 reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
 
 # ============================================================================
